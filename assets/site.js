@@ -8,7 +8,7 @@
   // URL do Google Apps Script que grava os leads na planilha.
   // Veja o passo a passo no README.md. Enquanto estiver vazio,
   // o formulário manda os dados direto para o seu WhatsApp.
-  const LEADS_URL = "";
+  const LEADS_URL = "https://script.google.com/macros/s/AKfycbyhki6Kt46lobOXLT9KYLfiKfod7_o0s3bb_HTM_II4_OFR4q0nZjrQFWXTQzbk1fgCNw/exec";
 
   // Depoimentos. A seção só aparece quando houver pelo menos um.
   // Use apenas depoimentos reais, com autorização do cliente.
