@@ -15,6 +15,16 @@
   if (q.get("email")) form.elements.email.value = q.get("email");
   if (q.get("nome")) form.elements.nome.value = q.get("nome");
 
+  // ?plano=edicao → "Estratégia + edição" (assinatura de R$ 450/mês): mostra as perguntas da edição
+  const edicao = q.get("plano") === "edicao";
+  if (edicao) {
+    form.elements.plano.value = "Estratégia + edição";
+    document.getElementById("brief-edicao").hidden = false;
+    form.querySelector(".n-marca").textContent = "5";
+    document.getElementById("brief-produto").textContent = "Um mês estratégico + edição dos seus vídeos";
+    document.getElementById("brief-prazo").innerHTML = "O plano fica pronto em até <b>5 dias úteis</b> depois que você enviar. Na entrega, a gente combina a primeira leva de vídeos.";
+  }
+
   tel.addEventListener("input", () => {
     const d = tel.value.replace(/\D/g, "").slice(0, 11);
     let out = d;
@@ -43,6 +53,8 @@
     video: "Me conta como você se sente com vídeo.",
     aparece: "Escolhe quem pode aparecer nos vídeos.",
     tom: "Escolhe o jeito de falar do negócio.",
+    dia_videos: "Escolhe o dia da semana para me mandar os vídeos.",
+    postagem: "Me conta quem vai postar os Reels prontos.",
     consentimento: "Marca a autorização para eu usar as respostas no seu plano.",
   };
 
@@ -56,6 +68,7 @@
     new FormData(form).forEach((v, k) => { dados[k] = String(v).trim(); });
     let erro = "", campo = null;
     for (const k of Object.keys(MSG)) {
+      if (!edicao && (k === "dia_videos" || k === "postagem")) continue;
       const el = form.elements[k];
       let vazio = !dados[k];
       if (k === "whatsapp") vazio = (dados.whatsapp || "").replace(/\D/g, "").length < 10;
@@ -91,7 +104,7 @@
         </div>`;
       window.scrollTo({ top: form.getBoundingClientRect().top + scrollY - 120, behavior: "smooth" });
     } else {
-      const texto = "Oi, Kurió! Comprei o Um mês estratégico e tentei mandar o briefing pelo site, mas não foi. Meu e-mail da compra: " + dados.email;
+      const texto = "Oi, Kurió! Comprei o Um mês estratégico (" + dados.plano + ") e tentei mandar o briefing pelo site, mas não foi. Meu e-mail da compra: " + dados.email;
       msg.innerHTML = `Não consegui enviar agora. <a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">Me chama no WhatsApp</a> que a gente resolve.`;
       msg.classList.add("err");
       btn.disabled = false;
