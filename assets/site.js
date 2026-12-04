@@ -23,7 +23,7 @@
     { grupo: "Conteúdo", cor: "oliva", ico: "📷", itens: [
       { id: "gestao", nome: "Gestão do Instagram", desc: "Calendário, posts, legendas e stories todo mês, com relatório.", ativo: true },
       { id: "reels", nome: "Vídeos e Reels", desc: "Vou até o seu negócio, gravo e edito.", ativo: true },
-      { id: "edicao", nome: "Edição de vídeo", desc: "Você grava, eu deixo pronto para postar.", ativo: true },
+      { id: "edicao", nome: "Edição dos seus vídeos", desc: "Você grava com o meu roteiro. Eu edito, faço capa e legenda e posto. 4 Reels por mês.", ativo: true, novo: true },
       { id: "roteiros", nome: "Roteiros de Reels", desc: "Ideias e falas prontas para você gravar.", ativo: true },
       { id: "fotos", nome: "Fotos do negócio", desc: "Espaço, produtos e equipe com cara de marca.", ativo: true },
     ]},

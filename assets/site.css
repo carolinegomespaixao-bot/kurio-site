@@ -607,3 +607,30 @@ p { margin: 0 0 1em; }
 /* vídeo nos bastidores */
 .strip .polaroid video { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--linha); }
 .strip .s7 { --drop-r: -6deg; rotate: -3deg; margin-top: 14px; --tape-r: -5deg; --d: 540ms; }
+
+/* página de briefing do "Um mês estratégico" (fora do menu) */
+.brief-page .nav { justify-content: flex-start; }
+.brief { max-width: 760px; padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(60px, 8vw, 100px); }
+.brief-head { margin-bottom: 36px; }
+.brief-head p { font-size: 18px; line-height: 1.55; max-width: 620px; }
+.brief-head .small { font-size: 15px; color: var(--soft); }
+.brief-form { rotate: -.6deg; gap: 22px; }
+.brief-form fieldset { border: 0; margin: 0; padding: 0 0 22px; display: grid; gap: 16px; border-bottom: 2px dashed var(--linha); }
+.brief-form fieldset:last-of-type { border-bottom: 0; padding-bottom: 0; }
+.brief-form legend { padding: 0; margin-bottom: 6px; }
+.brief-form textarea {
+  font: inherit; font-weight: 400; font-size: 16px; color: var(--grafite); width: 100%; resize: vertical;
+  background: #fff; border: 2px solid var(--linha); border-radius: 12px; padding: 12px 14px; transition: border-color .2s, box-shadow .2s;
+}
+.brief-form textarea:focus { outline: none; border-color: var(--grafite); box-shadow: 0 0 0 4px rgba(196,154,58,.35); }
+.brief-form [aria-invalid="true"] { border-color: var(--ferrugem); }
+.choice { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice-k { width: 100%; margin: 0 0 2px; font-weight: 600; font-size: 14.5px; }
+.lead-form label.chip-opt { display: inline-flex; gap: 0; font-weight: 600; font-size: 15px; cursor: pointer; }
+.chip-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
+.chip-opt span { padding: 10px 16px; border-radius: 999px; border: 2px solid var(--linha); background: #fff; transition: background .2s, border-color .2s, color .2s; }
+.chip-opt:hover span { border-color: var(--grafite); }
+.chip-opt input:checked + span { background: var(--grafite); border-color: var(--grafite); color: #fff; }
+.chip-opt input:focus-visible + span { box-shadow: 0 0 0 4px rgba(196,154,58,.45); }
+.brief-foot p { margin: 0; text-align: center; }
+@media (max-width: 640px) { .brief-form { rotate: 0deg; } }
