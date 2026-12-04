@@ -40,7 +40,7 @@
         <a class="btn btn-dark btn-lg" href="#opcoes" data-fx="magnetic"><span>Quero o meu plano</span></a>
         <a class="btn btn-ghost btn-lg" href="#exemplo">Ver um exemplo</a>
       </div>
-      <p class="hero-note"><span class="hand">feito à mão</span> Só 5 planos por semana, porque cada um é montado do zero.</p>
+      <p class="hero-note"><span class="hand">feito à mão</span> <span data-vagas-txt>Só 5 planos por semana, porque cada um é montado do zero.</span></p>
     </div>
     <div class="offer-stack" aria-hidden="true">
       <img class="pg-a" src="assets/img/kit/pagina-1.jpg" alt="" width="540" height="675">
@@ -120,7 +120,7 @@
           <li>Acompanhamento nos dias 3, 14 e 25</li>
           <li>Se fechar um pacote mensal em até 30 dias, os R$ 147 viram desconto</li>
         </ul>
-        <a class="btn btn-dark btn-lg" href="https://pay.kiwify.com.br/yXcCmsE"><span>Quero o meu plano</span></a>
+        <a class="btn btn-dark btn-lg" href="https://pay.kiwify.com.br/yXcCmsE" data-compra><span>Quero o meu plano</span></a>
       </article>
       <article class="offer-card offer-card-dark taped">
         <p class="offer-k">Estratégia + edição</p>
@@ -133,9 +133,10 @@
           <li>Eu posto no seu perfil, se você quiser</li>
           <li>Cancele quando quiser, antes da próxima cobrança</li>
         </ul>
-        <a class="btn btn-mostarda btn-lg" href="https://pay.kiwify.com.br/uOqmj7K"><span>Quero com edição</span></a>
+        <a class="btn btn-mostarda btn-lg" href="https://pay.kiwify.com.br/uOqmj7K" data-compra><span>Quero com edição</span></a>
       </article>
     </div>
+    <p class="offer-vagas" data-vagas hidden></p>
     <p class="offer-fine">Pagamento seguro pela Kiwify. 5 vagas por semana. Entrega em até 5 dias úteis depois do briefing.</p>
   </div>
 </section>
@@ -212,6 +213,31 @@
 
 <script src="assets/efeitos.js" defer></script>
 <script>
+  // vagas da semana (o Apps Script conta as compras de segunda a domingo). Se não responder, a página fica como está.
+  (() => {
+    const URL_VAGAS = "https://script.google.com/macros/s/AKfycbyhki6Kt46lobOXLT9KYLfiKfod7_o0s3bb_HTM_II4_OFR4q0nZjrQFWXTQzbk1fgCNw/exec?vagas=1";
+    fetch(URL_VAGAS).then((r) => r.json()).then((d) => {
+      const v = Number(d.vagas);
+      if (!Number.isFinite(v)) return;
+      const box = document.querySelector("[data-vagas]");
+      const txt = document.querySelector("[data-vagas-txt]");
+      if (v > 0) {
+        const f = v === 1 ? "Resta 1 vaga nesta semana." : `Restam ${v} vagas nesta semana.`;
+        box.textContent = f; box.hidden = false;
+        txt.textContent = f + " Cada plano é montado do zero.";
+      } else {
+        const wa = "https://wa.me/5511982639723?text=" + encodeURIComponent("Oi, Kurió! As vagas do Um mês estratégico desta semana acabaram. Quero entrar na lista de espera da próxima semana.");
+        box.innerHTML = 'As vagas desta semana acabaram. <b>Entre na lista de espera</b> e eu te aviso quando abrir a próxima semana.';
+        box.hidden = false; box.classList.add("is-full");
+        txt.textContent = "As vagas desta semana acabaram. Entre na lista de espera.";
+        document.querySelectorAll("[data-compra]").forEach((a) => {
+          a.href = wa; a.target = "_blank"; a.rel = "noopener";
+          a.querySelector("span").textContent = "Entrar na lista de espera";
+        });
+      }
+    }).catch(() => {});
+  })();
+
   // entradas da página (as mesmas do site: cápsulas dos títulos e passos)
   (() => {
     const els = document.querySelectorAll(".sec-head .capsule, .trail");
