@@ -19,11 +19,12 @@
 
   // Serviços do "Monte o seu plano". Para destacar um serviço recém-lançado, acrescente novo: true (aparece a etiqueta "novo").
   // Para tirar um serviço do site, apague a linha ou mude para ativo: false.
+  // link: ["página.html", "texto"] mostra um link pequeno embaixo do serviço (fora do botão de escolher).
   const SERVICOS = [
     { grupo: "Conteúdo", cor: "oliva", ico: "📷", itens: [
       { id: "gestao", nome: "Gestão do Instagram", desc: "Calendário, posts, legendas e stories todo mês, com relatório.", ativo: true },
       { id: "reels", nome: "Vídeos e Reels", desc: "Vou até o seu negócio, gravo e edito.", ativo: true },
-      { id: "edicao", nome: "Edição dos seus vídeos", desc: "Você grava com o meu roteiro. Eu edito, faço capa e legenda e posto. 4 Reels por mês.", ativo: true, novo: true },
+      { id: "edicao", nome: "Edição dos seus vídeos", desc: "Você grava com o meu roteiro. Eu edito, faço capa e legenda e posto, se você quiser. 4 Reels por mês.", ativo: true, novo: true },
       { id: "roteiros", nome: "Roteiros de Reels", desc: "Ideias e falas prontas para você gravar.", ativo: true },
       { id: "fotos", nome: "Fotos do negócio", desc: "Espaço, produtos e equipe com cara de marca.", ativo: true },
     ]},
@@ -34,7 +35,7 @@
       { id: "bio", nome: "Cardápio ou catálogo digital", desc: "Um link na bio com o que você vende.", ativo: true },
     ]},
     { grupo: "Estratégia", cor: "mostarda", ico: "💼", itens: [
-      { id: "plano-redes", nome: "Plano para redes sociais", desc: "O que postar, para quem e por quê. Com 1 mês de acompanhamento.", ativo: true },
+      { id: "plano-redes", nome: "Um mês estratégico", desc: "Plano de 30 dias para o seu Instagram, feito depois de olhar o seu perfil.", link: ["plano.html", "ver como funciona"], ativo: true },
       { id: "plano-negocio", nome: "Plano para o negócio", desc: "Objetivos, desafios e caminhos para crescer.", ativo: true },
       { id: "mentoria", nome: "Mentoria de Instagram", desc: "Aulas 1 a 1 para você aprender a cuidar do seu perfil.", ativo: true },
       { id: "equipe", nome: "Treinamento da equipe", desc: "Sua equipe gravando bons vídeos no celular.", ativo: true },
@@ -85,7 +86,7 @@
           <li><button class="pick" type="button" aria-pressed="false" data-id="${esc(i.id)}">
             <span class="pick-box" aria-hidden="true"></span>
             <span class="pick-txt"><b>${esc(i.nome)}${i.novo ? ' <em class="tag-novo">novo</em>' : ""}</b><small>${esc(i.desc)}</small></span>
-          </button></li>`).join("")}
+          </button>${i.link ? `<a class="svc-link" href="${esc(i.link[0])}">${esc(i.link[1])} →</a>` : ""}</li>`).join("")}
         </ul>
       </article>`;
     }).join("") + `

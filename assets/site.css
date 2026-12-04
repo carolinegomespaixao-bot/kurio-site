@@ -270,6 +270,9 @@ p { margin: 0 0 1em; }
 .pick-txt { display: grid; gap: 2px; }
 .pick-txt b { font-family: var(--f-display); font-weight: 700; font-size: 16.5px; line-height: 1.2; }
 .pick-txt small { font-size: 13.5px; line-height: 1.4; opacity: .88; }
+/* link pequeno embaixo de um serviço (ex.: "ver como funciona" do Um mês estratégico) */
+.svc-link { display: inline-block; margin: 4px 0 0 48px; font-size: 13.5px; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.svc-link:hover { text-decoration-thickness: 2px; }
 .pick[aria-pressed="true"] { background: #fff; color: var(--grafite); border-color: #fff; }
 .pick[aria-pressed="true"] .pick-box { background: var(--grafite); border-color: var(--grafite); }
 .pick[aria-pressed="true"] .pick-box::after { content: "✓"; color: #fff; font-size: 13px; font-weight: 800; }
