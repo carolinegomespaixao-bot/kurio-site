@@ -708,3 +708,5 @@ p { margin: 0 0 1em; }
 .kit-band-t { font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; margin: 8px 0 14px; }
 .kit-band p:not(.label) { color: var(--soft); font-size: 17px; line-height: 1.55; max-width: 540px; margin: 0 0 22px; }
 @media (max-width: 640px) { .kit-band-in { grid-template-columns: 1fr; justify-items: start; } }
+.offer-vagas { text-align: center; margin: 26px auto 0; font-family: var(--f-display); font-weight: 700; font-size: 19px; color: var(--oliva); }
+.offer-vagas.is-full { color: var(--ferrugem); }
