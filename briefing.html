@@ -24,13 +24,14 @@
 
 <main class="wrap brief">
   <div class="brief-head">
-    <p class="label">Um mês estratégico para o seu Instagram</p>
+    <p class="label" id="brief-produto">Um mês estratégico para o seu Instagram</p>
     <h1 class="h2">Me conta do seu <span class="capsule c-mostarda">negócio.</span></h1>
     <p>Obrigada pela compra! 🧡 Com estas respostas eu monto o seu plano de 30 dias. Leva uns 5 minutos. Responda do seu jeito, sem se preocupar com texto bonito.</p>
-    <p class="small">O plano fica pronto em até <b>5 dias úteis</b> depois que você enviar. Eu te aviso pelo WhatsApp.</p>
+    <p class="small" id="brief-prazo">O plano fica pronto em até <b>5 dias úteis</b> depois que você enviar. Eu te aviso pelo WhatsApp.</p>
   </div>
 
   <form class="lead-form brief-form taped" id="brief-form" novalidate>
+    <input type="hidden" name="plano" value="Só estratégia">
     <fieldset>
       <legend class="form-k">1 · Quem é você</legend>
       <label>E-mail usado na compra
@@ -117,8 +118,29 @@
       </div>
     </fieldset>
 
+    <fieldset id="brief-edicao" hidden>
+      <legend class="form-k">4 · A edição dos seus vídeos</legend>
+      <label>Qual dia da semana você consegue me mandar os vídeos?
+        <select name="dia_videos">
+          <option value="">Escolha um dia</option>
+          <option>Segunda</option>
+          <option>Terça</option>
+          <option>Quarta</option>
+          <option>Quinta</option>
+          <option>Sexta</option>
+          <option>Sábado</option>
+        </select>
+      </label>
+      <div class="choice" role="radiogroup" aria-label="Quem posta">
+        <p class="choice-k">Quem posta os Reels prontos?</p>
+        <label class="chip-opt"><input type="radio" name="postagem" value="A Kurió posta direto no perfil"><span>Pode postar direto no perfil</span></label>
+        <label class="chip-opt"><input type="radio" name="postagem" value="Eu mesma(o) posto"><span>Prefiro postar eu mesma(o)</span></label>
+      </div>
+      <p class="small">Se eu for postar, a gente combina o acesso pelo WhatsApp. Não escreva senha neste formulário.</p>
+    </fieldset>
+
     <fieldset>
-      <legend class="form-k">4 · A sua marca <span class="opt">(opcional)</span></legend>
+      <legend class="form-k"><span class="n-marca">4</span> · A sua marca <span class="opt">(opcional)</span></legend>
       <label>Link do logo
         <input name="logo" type="url" placeholder="Google Drive, Dropbox, site...">
       </label>
