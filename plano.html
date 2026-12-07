@@ -4,11 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Um mês estratégico para o seu Instagram · Kurió Soul</title>
-<meta name="description" content="Um plano de 30 dias para o Instagram do seu negócio, montado à mão depois de olhar o seu perfil: calendário, roteiros, legendas, bio e ajustes. Com a opção de edição dos seus vídeos.">
+<meta name="description" content="Plano de 30 dias para o Instagram do seu negócio, feito a partir do seu perfil: calendário, roteiros, legendas e ajustes na bio. A partir de R$ 147.">
 <meta property="og:title" content="Um mês estratégico para o seu Instagram · Kurió Soul">
 <meta property="og:description" content="Plano de 30 dias personalizado para o seu negócio. Você sabe o que postar, quando e como.">
 <meta property="og:image" content="https://kuriosoul.com/assets/img/kit/pagina-1.jpg">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://kuriosoul.com/plano.html">
+<meta property="og:site_name" content="Kurió Soul">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kuriosoul.com/plano.html">
 <meta name="theme-color" content="#ECEAE6">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +21,69 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/efeitos.css">
 <link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "Um mês estratégico para o seu Instagram",
+ "description": "Plano de 30 dias para o Instagram do seu negócio, feito a partir do seu perfil: estratégia, calendário, roteiros e legendas.",
+ "image": "https://kuriosoul.com/assets/img/kit/pagina-1.jpg",
+ "brand": {
+  "@type": "Brand",
+  "name": "Kurió Soul"
+ },
+ "url": "https://kuriosoul.com/plano.html",
+ "offers": [
+  {
+   "@type": "Offer",
+   "name": "Só estratégia",
+   "price": "147.00",
+   "priceCurrency": "BRL",
+   "availability": "https://schema.org/InStock",
+   "url": "https://kuriosoul.com/plano.html"
+  },
+  {
+   "@type": "Offer",
+   "name": "Estratégia + edição",
+   "price": "450.00",
+   "priceCurrency": "BRL",
+   "availability": "https://schema.org/InStock",
+   "url": "https://kuriosoul.com/plano.html",
+   "priceSpecification": {
+    "@type": "UnitPriceSpecification",
+    "price": "450.00",
+    "priceCurrency": "BRL",
+    "referenceQuantity": {
+     "@type": "QuantitativeValue",
+     "value": 1,
+     "unitCode": "MON"
+    }
+   }
+  }
+ ]
+}
+</script>
+<!-- Pixel da Meta (para medir os anúncios). Fica desligado enquanto PIXEL_ID estiver vazio.
+     Para ligar: cole entre as aspas o número do Pixel (Gerenciador de Eventos da Meta > Fontes de dados). -->
+<script>
+(function () {
+  var PIXEL_ID = '';
+  if (!PIXEL_ID) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  window.fbq('init', PIXEL_ID);
+  window.fbq('track', 'PageView');
+  window.fbq('track', 'ViewContent', { content_name: 'Um mês estratégico' });
+  // clique em "Quero o meu plano" / "Quero com edição": a compra em si a Kiwify registra pelo Pixel ligado lá
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-compra]');
+    if (!a) return;
+    var edicao = /uOqmj7K/.test(a.href);
+    window.fbq('track', 'InitiateCheckout', { content_name: edicao ? 'Estratégia + edição' : 'Só estratégia', value: edicao ? 450 : 147, currency: 'BRL' });
+  });
+})();
+</script>
 </head>
 <body class="offer-page">
 
@@ -244,6 +312,18 @@
     if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { els.forEach((e) => e.classList.add("in")); return; }
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .2 });
     els.forEach((e) => io.observe(e));
+  })();
+</script>
+<script>
+  // De onde veio a visita (?utm_source=...): repassa para os botões da Kiwify, que mostram a origem de cada venda no relatório.
+  (function () {
+    var q = new URLSearchParams(location.search), keep = new URLSearchParams();
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'src'].forEach(function (k) { if (q.get(k)) keep.set(k, q.get(k).slice(0, 80)); });
+    if (!keep.has('src') && keep.has('utm_source')) keep.set('src', keep.get('utm_source'));
+    if (![...keep.keys()].length) return;
+    document.querySelectorAll('a[data-compra]').forEach(function (a) {
+      var u = new URL(a.href); keep.forEach(function (v, k) { u.searchParams.set(k, v); }); a.href = u.toString();
+    });
   })();
 </script>
 </body>
